@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>mira: ein kleiner Computer für das Writerweb</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="mailto:olav@schettler.net" rel="me">
+        <link href="https://bonn.social/@olav" rel="me">
+        <link href="https://social.schettler.net/@olav" rel="me">
+        <link href="https://bsky.app/profile/did:plc:bj3mwoudxiumv7fdf37qviin" rel="me">
+        <link href="https://indie.bonn.cafe/api/webmention" rel="webmention">
+        <link rel="stylesheet" href="../../fonts.css">
+        <link rel="stylesheet" href="../../carbon.css">
+        <link rel="stylesheet" href="../../pygments.css">
+        <link rel="stylesheet" href="../../mastodon-comments/styles.css">
+        
+        
+    </head>
+    <body class="node-blog-2026-12-21-mira-writerweb node-blog-2026-12-21 node-blog node">
+        <header class="masthead">
+            <h1><a href="../../index.html">olav.net</a></h1>
+            
+                <p class="tagline">digitalisierung. bildung. gesellschaft.</p>
+            
+            <nav class="menu">
+                <input id="menu-check" type="checkbox"/>
+                <label id="menu-label" for="menu-check" class="unselectable">
+                    <span class="icon close-icon">✕</span>
+                    <span class="icon open-icon">☰</span>
+                    <span class="text">Menu</span>
+                </label>
+                <ul>
+<li><a href="https://schettler.net/">schettler.net</a></li>
+<li><a href="https://codekulturbonn.de/">Code.Kultur.Bonn</a></li>
+<li><a href="https://blog.knowfox.com/">Knowfox Blog</a></li>
+<li><a href="https://bonn.cafe">Bonn.Café</a></li>
+<li><a href="https://redshift.bonn.cafe">Topper-Jolle</a></li>
+<li><a href="/about.html">Über diese Seiten</a></li>
+</ul>
+            </nav>
+        </header>
+        <article class="main">
+            <header class="title">
+                
+                    <h1>mira: ein kleiner Computer für das Writerweb</h1>
+                
+                
+                    <p class="subtitle">
+                        December 21, 2026
+                    </p>
+                
+                <hr>
+            </header>
+
+            
+                <div class="image-strip">
+                    <img src="../../images/blog/scr_20261221_ldhy_q6zh2d4w01.png">
+                </div>
+            
+
+            <p>
+mira ist ein Computer zum Schreiben, der seit dieser Woche auch Seiten ausliefert und Briefe empfängt. Er läuft auf einem Raspberry Pi Zero 2 W, einem PC, Mac oder einem iPad, ist in Oberon geschrieben. Der Schreibtisch ist mit anderen Schreibtischen verbunden und teilt Notizen.
+</p>
+<p>
+mira ist die nächste Iteration einer Idee, die ich hier seit fünf Jahren verfolge. Im Dezember 2021 schrieb ich „Der moderne Desktop muss weg!“. Meine Wunschliste damals: Zoomen und Verschieben auf einer unendlichen Arbeitsfläche statt getrennter virtueller Schreibtische, bidirektionale, typisierte Beziehungen statt strikter Hierarchien, Stifteingabe und Zusammenarbeit. Der Computer sollte wieder die Werkbank sein, nicht die Apps der Hersteller.
+</p>
+<p>
+<a href="https://olav.net/blog/2021-12/the-modern-desktop.html">Der moderne Desktop muss weg! (2021)</a>
+</p>
+<p>
+Im August 2026 folgte mirabelle, ein Permacomputer: ein kleiner virtueller Computer im Schwarz-Weiß des alten Mac OS, mit Adressbuch, Kalender und Notizen wie auf dem Palm Pilot. Alles war Gemtext mit Frontmatter, gesucht wurde mit SQLite, geblättert mit Spartan, gescriptet mit Lua. Ich hatte mich von Smalltalk-80, Plan 9 und Oberon inspirieren lassen - ein wenig aus Nostalgie, aber vor allem wegen Langlebigkeit.
+</p>
+<p>
+<a href="https://olav.net/blog/2026-08-25/mirabelle-permacomputer.html">mirabelle, mein neuer Permacomputer (2026)</a>
+</p>
+<p>
+mira führt beides zusammen. Von mirabelle kommen Gemtext, Frontmatter, SQLite und das kleine Netz. Vom Desktop-Artikel kommen die endlose Fläche, die man verschiebt und zoomt, Notizen unter mehreren Eltern, typisierte Relationen, der Stift und der gemeinsame Schreibtisch. Und dann habe ich mich für eine der Vorbildsprachen entschieden: mira ist in Oberon geschrieben. Oberons Erfinder ist Niklaus Wirth, der Züricher Informatikprofessor mit einem großen Herz für Einfachheit. Miras Aufbau folgt dem Vorbild des Varvara-Computers von Hundred Rabbits und spricht mit der Hardware über Geräte.
+</p>
+<p>
+Heute kamen zwei Dinge dazu, die mira von einem Notizprogramm zu einem Knoten im Netz machen: ein Server für Gemini und Post über Misfin. Das ist ein guter Anlass, mira neben zwei Leute zu stellen, die mich seit Jahren begleiten: Dave Winer und Jaakko „skyjake“ Keränen.
+</p>
+<h2 id="dave-winer-frontier-und-bonbon">
+Dave Winer: Frontier und BonBon
+</h2>
+<p>
+Dave Winer hat zweimal gezeigt, wie ein Werkzeug zum Schreiben zugleich ein Werkzeug zum Veröffentlichen sein kann. Das erste Mal mit Frontier in den Neunzigern, das zweite Mal mit BonBon im November 2026.
+</p>
+<p>
+Frontier war eine Umgebung, in der Daten, Skripte und Outliner in einer einzigen Objektdatenbank lebten. Man schrieb in UserTalk, einer eigenen Skriptsprache, und alles lag im selben Speicher: Texte, Programme, Einstellungen. Auf Frontier entstanden Manila und Radio UserLand, das 2000 Blog-Werkzeug, RSS-Leser, Outliner und Skriptsprache in einem Programm vereinte. Radio war das erste kommerzielle Programm mit RSS-Enclosures, dem Fundament des Podcastings.
+</p>
+<p>
+<a href="https://en.wikipedia.org/wiki/Radio_UserLand">Radio UserLand (Wikipedia)</a>
+</p>
+<p>
+mira hat dieselbe Form. Notizen, Programme und Einstellungen liegen in einer Datenbank. Programme in Oberon stehen in Notizen in einem Oberon-Block, Strg+Enter führt sie aus, ihr Ergebnis erscheint unter dem Text. Mehrere Programme in einer Notiz sind ein Notebook. Und seit dieser Woche liefert dieselbe Datenbank ihre Notizen an andere aus, wie Frontier seinen eingebauten Webserver hatte.
+</p>
+<p>
+BonBon ist "the first browser for the Markdown web“, veröffentlicht als Open Source Software. Eine Seite ist dort eine Markdown-Datei unter einer URL, "No CSS. A page can't style itself." und "No JavaScript. A page is just a document to be read, not an app." Das Aussehen bestimmt die Leserin, nicht die Seite. Seit Dezember testet Winer das Schreiben beim Lesen, mit einem "Edit this Page"-Knopf nach dem Vorbild von Manila 1999.
+</p>
+<p>
+<a href="https://github.com/scripting/bonBon">BonBon auf GitHub</a>
+</p>
+<p>
+<a href="https://github.com/scripting/bonBon/blob/main/docs/charter.md">Das Charter von BonBon</a>
+</p>
+<p>
+<a href="https://www.manton.org/2026/12/12/dave-winer-previewing-some-of.html">Manton Reece über das Schreiben beim Lesen</a>
+</p>
+<p>
+BonBon und mira teilen die Idee: Schreiben verdient ein eigenes Netz, Dokumente sind Dokumente und keine Apps. Sie unterscheiden sich in drei Punkten:
+</p>
+<ul>
+<li>
+Netz: BonBon liest Markdown über HTTP(S), mit einem Inhaltsverzeichnis in OPML. mira spricht Gemini, Titan, Spartan und Misfin, mit Gemtext.
+</li>
+<li>
+Laufzeit: BonBon bringt Electron mit einem eingebauten Chromium mit. mira braucht eine Oberon-VM, SDL 3 und OpenSSL; ein Pi Zero 2 W reicht.
+</li>
+<li>
+Rolle: BonBon ist ein Browser, veröffentlicht wird woanders, etwa auf GitHub. mira ist Browser, Editor, Server und Postfach in einem.
+</li>
+</ul>
+<p>
+Winer wählt das bestehende Web und baut ihm eine ruhigere Oberfläche. Ich wähle ein Netz, das schon ruhig ist, und baue ihm einen Computer. Seine Leser brauchen keinen neuen Server, meine brauchen kein Chromium.
+</p>
+<h2 id="neu-in-mira-eine-kapsel-und-ein-postfach">
+Neu in mira: eine Kapsel und ein Postfach
+</h2>
+<p>
+Jede mira kann jetzt Gemtext über Gemini ausliefern und Post über Misfin empfangen und senden.
+</p>
+<p>
+Die Kapsel. Ein Gemlog ist nichts weiter als eine Notiz mit Kindern.
+</p>
+<p>
+Das Postfach. Misfin ist Mail für das kleine Netz. Jeder empfangene Brief wird eine Notiz, abgelegt in einem Thread pro Absender.
+</p>
+<p>
+<a href="https://misfin.org/">Misfin</a>
+</p>
+<p>
+Weil Briefe und Seiten Notizen sind, synchronisiert sie der gemeinsame Schreibtisch auf alle eigenen Geräte.
+</p>
+<h2 id="skyjake-lagrange-gmcapsule-und-bubble">
+skyjake: Lagrange, GmCapsule und Bubble
+</h2>
+<p>
+Jaakko Keränen hat dem Geminispace seine wichtigsten Werkzeuge gebaut, und mira steht auf denselben Fundamenten. Lagrange ist in C geschrieben und nutzt SDL 3 und OpenSSL - dieselben Bibliotheken, die auch mira nutzt.
+</p>
+<ul>
+<li>
+Lagrange ist der Browser des Geminispace: für Windows, macOS, Linux, Android und iOS, dazu eine Terminal-Variante.
+</li>
+<li>
+GmCapsule ist ein erweiterbarer Server für Gemini und Titan in Python, mit CGI und Erweiterungen. Eine davon nimmt Misfin-Briefe an und leitet sie an E-Mail-Adressen weiter.
+</li>
+<li>
+Bubble ist ein Bulletin Board als GmCapsule-Erweiterung, Die bekannteste Instanz ist bbs.geminispace.org, wo auch Lagrange seine Rückmeldungen sammelt.
+</li>
+</ul>
+<p>
+<a href="https://gmi.skyjake.fi/lagrange/">Lagrange</a>
+</p>
+<p>
+<a href="https://git.skyjake.fi/gemini/gmcapsule">GmCapsule</a>
+</p>
+<p>
+<a href="https://git.skyjake.fi/gemini/bubble">Bubble</a>
+</p>
+<p>
+mira lernt von allen dreien. Titan habe ich gegen GmCapsule getestet, und gepostet wird auf dem BBS mit Entwürfen, die Notizen sind. Die Threads im Postfach sind von Boards wie Bubble inspiriert.
+</p>
+<p>
+Der Unterschied liegt in der Aufteilung. Bei skyjake gibt es einen Browser hier und einen Server dort, in zwei Sprachen, auf zwei Rechnern. Die Community trifft sich auf einer großen Instanz.
+</p>
+<p>
+mira geht den anderen Weg. Browser, Editor, Kapsel und Postfach sind ein Programm, und jeder Schreibtisch ist sein eigener Server. Briefe landen nicht in einem Forum, sondern in Threads auf dem eigenen Gerät. Das ist weniger bequem als ein zentrales Board, aber es gehört niemandem außer der Schreiberin.
+</p>
+<h2 id="eine-neue-art-computer">
+Eine neue Art Computer
+</h2>
+<p>
+Ich will mit mira keinen weiteren Client bauen, sondern einen Computer, der von Anfang an Teil des Smolweb ist. Er soll für Menschen gemacht sein, die schreiben, mit wenig Strom und wenig Hardware auskommen und ganz offen sein.
+</p>
+<p>
+Ins Smolweb integriert. Lesen, Schreiben, Veröffentlichen und Antworten sind auf mira dieselbe Bewegung. Strg+G holt eine Gemini-Seite auf den Schreibtisch, Strg+Enter schickt einen Beitrag per Titan oder einen Brief per Misfin, und eine Notiz mit „serve: gemini“ wird zur Kapsel. Wer meine Seiten lesen will, braucht keine mira: Lagrange reicht, oder jeder andere Gemini-Client.
+</p>
+<p>
+Für das Writerweb. Winer sagt: "Writing is so important it deserves its own web." Ich stimme zu und gehe einen Schritt weiter: Schreiben verdient auch einen eigenen Computer. Auf mira ist ein Gemlog-Eintrag eine Notiz, ein Brief eine Notiz, ein Programm eine Notiz. Es gibt keinen Export, kein CMS, keinen Upload.
+</p>
+<p>
+Sparsam. mirabelle sollte einmal auf Mikrocontrollern laufen; mira setzt zunächst eine Stufe darüber an. Das Ziel ist ein Raspberry Pi Zero 2 W, der direkt in mira startet. Das System ist schreibgeschützt, die Notizen liegen auf einer eigenen Partition, eingerichtet wird mit einer einzigen Textdatei.
+</p>
+<p>
+Opensource und verständlich. mira ist in Oberon-07 geschrieben, der Sprache, die Niklaus Wirth für ein System entworfen hat, das ein Mensch ganz durchschauen kann. Der Host in C bietet nur Geräte an, nach dem Vorbild von Varvara: Bildschirm, Datei, Netz, Lauschen.
+</p>
+<p>
+Wer mitmachen will: Der Code liegt in einem Fossil-Repository, das Image für den Pi baut sich ohne Root-Rechte. Und wer mir lieber schreibt, kann das bald per Misfin tun.
+</p>
+<p>
+<a href="https://geminiprotocol.net/">Projekt Gemini</a>
+</p>
+
+            
+                <p class="tags">Tagged: &nbsp;<a href="../../blog/tags/smol-tech.html">Smol Tech</a>,&nbsp; <a href="../../blog/tags/permacomputing.html">Permacomputing</a>,&nbsp; <a href="../../blog/tags/writerdeck.html">WriterDeck</a>,&nbsp; <a href="../../blog/tags/oberon.html">Oberon</a></p>
+            
+
+            
+
+            
+
+            
+
+            
+
+            
+                <section class="comments">
+                    <h2>Comments</h2>
+                    <oom-comments data-status-id="01MAC5DSF34J06NSK12VWDP351">No comments yet</oom-comments>
+                    <p class="comment-reply">
+                        <a href="https://social.schettler.net/@olav/statuses/01MAC5DSF34J06NSK12VWDP351">Reply on Mastodon</a>
+                    </p>
+                </section>
+                <script type="module" src="../../mastodon-comments/init.js"></script>
+            
+
+        </article>
+        
+    </body>
+</html>
