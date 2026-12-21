@@ -1,0 +1,96 @@
+---
+title: "mira: ein kleiner Computer für das Writerweb"
+author: Olav Schettler
+date: 2026-12-21
+tags: Smol Tech, Permacomputing, WriterDeck, Oberon
+image: blog/scr_20261221_ldhy_q6zh2d4w01.png
+mastodon_id: 01MAC5DSF34J06NSK12VWDP351
+---
+mira ist ein Computer zum Schreiben, der seit dieser Woche auch Seiten ausliefert und Briefe empfängt. Er läuft auf einem Raspberry Pi Zero 2 W, einem PC, Mac oder einem iPad, ist in Oberon geschrieben. Der Schreibtisch ist mit anderen Schreibtischen verbunden und teilt Notizen.
+
+mira ist die nächste Iteration einer Idee, die ich hier seit fünf Jahren verfolge. Im Dezember 2021 schrieb ich „Der moderne Desktop muss weg!“. Meine Wunschliste damals: Zoomen und Verschieben auf einer unendlichen Arbeitsfläche statt getrennter virtueller Schreibtische, bidirektionale, typisierte Beziehungen statt strikter Hierarchien, Stifteingabe und Zusammenarbeit. Der Computer sollte wieder die Werkbank sein, nicht die Apps der Hersteller.
+
+[Der moderne Desktop muss weg! (2021)](https://olav.net/blog/2021-12/the-modern-desktop.html)
+
+Im August 2026 folgte mirabelle, ein Permacomputer: ein kleiner virtueller Computer im Schwarz-Weiß des alten Mac OS, mit Adressbuch, Kalender und Notizen wie auf dem Palm Pilot. Alles war Gemtext mit Frontmatter, gesucht wurde mit SQLite, geblättert mit Spartan, gescriptet mit Lua. Ich hatte mich von Smalltalk-80, Plan 9 und Oberon inspirieren lassen - ein wenig aus Nostalgie, aber vor allem wegen Langlebigkeit.
+
+[mirabelle, mein neuer Permacomputer (2026)](https://olav.net/blog/2026-08-25/mirabelle-permacomputer.html)
+
+mira führt beides zusammen. Von mirabelle kommen Gemtext, Frontmatter, SQLite und das kleine Netz. Vom Desktop-Artikel kommen die endlose Fläche, die man verschiebt und zoomt, Notizen unter mehreren Eltern, typisierte Relationen, der Stift und der gemeinsame Schreibtisch. Und dann habe ich mich für eine der Vorbildsprachen entschieden: mira ist in Oberon geschrieben. Oberons Erfinder ist Niklaus Wirth, der Züricher Informatikprofessor mit einem großen Herz für Einfachheit. Miras Aufbau folgt dem Vorbild des Varvara-Computers von Hundred Rabbits und spricht mit der Hardware über Geräte.
+
+Heute kamen zwei Dinge dazu, die mira von einem Notizprogramm zu einem Knoten im Netz machen: ein Server für Gemini und Post über Misfin. Das ist ein guter Anlass, mira neben zwei Leute zu stellen, die mich seit Jahren begleiten: Dave Winer und Jaakko „skyjake“ Keränen.
+
+## Dave Winer: Frontier und BonBon
+
+Dave Winer hat zweimal gezeigt, wie ein Werkzeug zum Schreiben zugleich ein Werkzeug zum Veröffentlichen sein kann. Das erste Mal mit Frontier in den Neunzigern, das zweite Mal mit BonBon im November 2026.
+
+Frontier war eine Umgebung, in der Daten, Skripte und Outliner in einer einzigen Objektdatenbank lebten. Man schrieb in UserTalk, einer eigenen Skriptsprache, und alles lag im selben Speicher: Texte, Programme, Einstellungen. Auf Frontier entstanden Manila und Radio UserLand, das 2000 Blog-Werkzeug, RSS-Leser, Outliner und Skriptsprache in einem Programm vereinte. Radio war das erste kommerzielle Programm mit RSS-Enclosures, dem Fundament des Podcastings.
+
+[Radio UserLand (Wikipedia)](https://en.wikipedia.org/wiki/Radio_UserLand)
+
+mira hat dieselbe Form. Notizen, Programme und Einstellungen liegen in einer Datenbank. Programme in Oberon stehen in Notizen in einem Oberon-Block, Strg+Enter führt sie aus, ihr Ergebnis erscheint unter dem Text. Mehrere Programme in einer Notiz sind ein Notebook. Und seit dieser Woche liefert dieselbe Datenbank ihre Notizen an andere aus, wie Frontier seinen eingebauten Webserver hatte.
+
+BonBon ist "the first browser for the Markdown web“, veröffentlicht als Open Source Software. Eine Seite ist dort eine Markdown-Datei unter einer URL, "No CSS. A page can't style itself." und "No JavaScript. A page is just a document to be read, not an app." Das Aussehen bestimmt die Leserin, nicht die Seite. Seit Dezember testet Winer das Schreiben beim Lesen, mit einem "Edit this Page"-Knopf nach dem Vorbild von Manila 1999.
+
+[BonBon auf GitHub](https://github.com/scripting/bonBon)
+
+[Das Charter von BonBon](https://github.com/scripting/bonBon/blob/main/docs/charter.md)
+
+[Manton Reece über das Schreiben beim Lesen](https://www.manton.org/2026/12/12/dave-winer-previewing-some-of.html)
+
+BonBon und mira teilen die Idee: Schreiben verdient ein eigenes Netz, Dokumente sind Dokumente und keine Apps. Sie unterscheiden sich in drei Punkten:
+
+- Netz: BonBon liest Markdown über HTTP(S), mit einem Inhaltsverzeichnis in OPML. mira spricht Gemini, Titan, Spartan und Misfin, mit Gemtext.
+- Laufzeit: BonBon bringt Electron mit einem eingebauten Chromium mit. mira braucht eine Oberon-VM, SDL 3 und OpenSSL; ein Pi Zero 2 W reicht.
+- Rolle: BonBon ist ein Browser, veröffentlicht wird woanders, etwa auf GitHub. mira ist Browser, Editor, Server und Postfach in einem.
+
+Winer wählt das bestehende Web und baut ihm eine ruhigere Oberfläche. Ich wähle ein Netz, das schon ruhig ist, und baue ihm einen Computer. Seine Leser brauchen keinen neuen Server, meine brauchen kein Chromium.
+
+## Neu in mira: eine Kapsel und ein Postfach
+
+Jede mira kann jetzt Gemtext über Gemini ausliefern und Post über Misfin empfangen und senden.
+
+Die Kapsel. Ein Gemlog ist nichts weiter als eine Notiz mit Kindern.
+
+Das Postfach. Misfin ist Mail für das kleine Netz. Jeder empfangene Brief wird eine Notiz, abgelegt in einem Thread pro Absender.
+
+[Misfin](https://misfin.org/)
+
+Weil Briefe und Seiten Notizen sind, synchronisiert sie der gemeinsame Schreibtisch auf alle eigenen Geräte. 
+
+## skyjake: Lagrange, GmCapsule und Bubble
+
+Jaakko Keränen hat dem Geminispace seine wichtigsten Werkzeuge gebaut, und mira steht auf denselben Fundamenten. Lagrange ist in C geschrieben und nutzt SDL 3 und OpenSSL - dieselben Bibliotheken, die auch mira nutzt.
+
+- Lagrange ist der Browser des Geminispace: für Windows, macOS, Linux, Android und iOS, dazu eine Terminal-Variante.
+- GmCapsule ist ein erweiterbarer Server für Gemini und Titan in Python, mit CGI und Erweiterungen. Eine davon nimmt Misfin-Briefe an und leitet sie an E-Mail-Adressen weiter.
+- Bubble ist ein Bulletin Board als GmCapsule-Erweiterung, Die bekannteste Instanz ist bbs.geminispace.org, wo auch Lagrange seine Rückmeldungen sammelt.
+
+[Lagrange](https://gmi.skyjake.fi/lagrange/)
+
+[GmCapsule](https://git.skyjake.fi/gemini/gmcapsule)
+
+[Bubble](https://git.skyjake.fi/gemini/bubble)
+
+mira lernt von allen dreien. Titan habe ich gegen GmCapsule getestet, und gepostet wird auf dem BBS mit Entwürfen, die Notizen sind. Die Threads im Postfach sind von Boards wie Bubble inspiriert.
+
+Der Unterschied liegt in der Aufteilung. Bei skyjake gibt es einen Browser hier und einen Server dort, in zwei Sprachen, auf zwei Rechnern. Die Community trifft sich auf einer großen Instanz.
+
+mira geht den anderen Weg. Browser, Editor, Kapsel und Postfach sind ein Programm, und jeder Schreibtisch ist sein eigener Server. Briefe landen nicht in einem Forum, sondern in Threads auf dem eigenen Gerät. Das ist weniger bequem als ein zentrales Board, aber es gehört niemandem außer der Schreiberin.
+
+## Eine neue Art Computer
+
+Ich will mit mira keinen weiteren Client bauen, sondern einen Computer, der von Anfang an Teil des Smolweb ist. Er soll für Menschen gemacht sein, die schreiben, mit wenig Strom und wenig Hardware auskommen und ganz offen sein.
+
+Ins Smolweb integriert. Lesen, Schreiben, Veröffentlichen und Antworten sind auf mira dieselbe Bewegung. Strg+G holt eine Gemini-Seite auf den Schreibtisch, Strg+Enter schickt einen Beitrag per Titan oder einen Brief per Misfin, und eine Notiz mit „serve: gemini“ wird zur Kapsel. Wer meine Seiten lesen will, braucht keine mira: Lagrange reicht, oder jeder andere Gemini-Client.
+
+Für das Writerweb. Winer sagt: "Writing is so important it deserves its own web." Ich stimme zu und gehe einen Schritt weiter: Schreiben verdient auch einen eigenen Computer. Auf mira ist ein Gemlog-Eintrag eine Notiz, ein Brief eine Notiz, ein Programm eine Notiz. Es gibt keinen Export, kein CMS, keinen Upload.
+
+Sparsam. mirabelle sollte einmal auf Mikrocontrollern laufen; mira setzt zunächst eine Stufe darüber an. Das Ziel ist ein Raspberry Pi Zero 2 W, der direkt in mira startet. Das System ist schreibgeschützt, die Notizen liegen auf einer eigenen Partition, eingerichtet wird mit einer einzigen Textdatei.
+
+Opensource und verständlich. mira ist in Oberon-07 geschrieben, der Sprache, die Niklaus Wirth für ein System entworfen hat, das ein Mensch ganz durchschauen kann. Der Host in C bietet nur Geräte an, nach dem Vorbild von Varvara: Bildschirm, Datei, Netz, Lauschen.
+
+Wer mitmachen will: Der Code liegt in einem Fossil-Repository, das Image für den Pi baut sich ohne Root-Rechte. Und wer mir lieber schreibt, kann das bald per Misfin tun.
+
+[Projekt Gemini](https://geminiprotocol.net/)
+
