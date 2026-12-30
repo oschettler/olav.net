@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>mira, an endless desk for notes & how this relates to the Markdown web</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="mailto:olav@schettler.net" rel="me">
+        <link href="https://bonn.social/@olav" rel="me">
+        <link href="https://social.schettler.net/@olav" rel="me">
+        <link href="https://bsky.app/profile/did:plc:bj3mwoudxiumv7fdf37qviin" rel="me">
+        <link href="https://indie.bonn.cafe/api/webmention" rel="webmention">
+        <link rel="stylesheet" href="../../fonts.css">
+        <link rel="stylesheet" href="../../carbon.css">
+        <link rel="stylesheet" href="../../pygments.css">
+        <link rel="stylesheet" href="../../mastodon-comments/styles.css">
+        
+        
+    </head>
+    <body class="node-blog-2026-12-30-a-small-app-that-says-what-it-leaves-out node-blog-2026-12-30 node-blog node">
+        <header class="masthead">
+            <h1><a href="../../index.html">olav.net</a></h1>
+            
+                <p class="tagline">digitalisierung. bildung. gesellschaft.</p>
+            
+            <nav class="menu">
+                <input id="menu-check" type="checkbox"/>
+                <label id="menu-label" for="menu-check" class="unselectable">
+                    <span class="icon close-icon">✕</span>
+                    <span class="icon open-icon">☰</span>
+                    <span class="text">Menu</span>
+                </label>
+                <ul>
+<li><a href="https://schettler.net/">schettler.net</a></li>
+<li><a href="https://codekulturbonn.de/">Code.Kultur.Bonn</a></li>
+<li><a href="https://blog.knowfox.com/">Knowfox Blog</a></li>
+<li><a href="https://bonn.cafe">Bonn.Café</a></li>
+<li><a href="https://redshift.bonn.cafe">Topper-Jolle</a></li>
+<li><a href="/about.html">Über diese Seiten</a></li>
+</ul>
+            </nav>
+        </header>
+        <article class="main">
+            <header class="title">
+                
+                    <h1>mira, an endless desk for notes & how this relates to the Markdown web</h1>
+                
+                
+                    <p class="subtitle">
+                        December 30, 2026
+                    </p>
+                
+                <hr>
+            </header>
+
+            
+                <div class="image-strip">
+                    <img src="../../images/blog/bildschirmfoto_von_2026_12_30_01_45_yrt6mal7l5.39.png">
+                </div>
+            
+
+            <p>
+Dave Winer has recorded a podcast about how to create a vibe-coded app that people will use. It ends with an invitation: write a blog post and send me the link. Here is mine.
+</p>
+<p>
+<a href="https://shownotes.scripting.com/scripting/2026/12/27/howToCreateAVibecodedAppThatPeopleWillUse.html">How to create a vibe-coded app that people will use</a>
+</p>
+<p>
+He says an app has to be really easy to explain. I failed that test. My line was: "mira, a new kind of desktop, written in Oberon". That tells you what I am proud of, not what you get. So, once more:
+</p>
+<p>
+&gt; mira is an endless desk for your notes. You put them where you want them, and they stay there.
+</p>
+<h2 id="the-wish-came-first-then-the-technology">
+The wish came first, then the technology
+</h2>
+<p>
+Dave's advice is to "find a place where something is needed". My place is a small computer. I wanted a desk for my notes that is frugal enough to run there. A web app needs a large browser. I test mira on a Raspberry Pi Zero 2 W, a computer with 512 MB of memory. It is not my daily machine, but is there to keep mira small and fast.
+</p>
+<p>
+Everything else follows from that:
+</p>
+<ul>
+<li>
+A small virtual machine runs the app, and a few well-defined devices stand between it and the hardware. The idea is from Varvara, the little computer by Hundred Rabbits. It makes mira portable: it runs on Mac, Windows, Linux, iPad, Android and the Raspberry Pi.
+</li>
+<li>
+Varvara is programmed in an assembly language. I wanted a high-level one. Oberon has static types and needs only a simple compiler. I built one and verified it with the extensive test suite the exists for Oberon.
+</li>
+</ul>
+<p>
+But this is still all about technology. I want to bring mira to people and collect use cases where it might provide an alternative desktop to the standard apps-in-a-grid home screens we now use everywhere.
+</p>
+<p>
+<a href="https://fossil.bonn.cafe/mira/dir?ci=tip&amp;name=doc/usecases">mira use cases</a>
+</p>
+<h2 id="interop-but-smaller">
+Interop, but smaller
+</h2>
+<p>
+Dave misses standards that let small apps work together. I agree. High cohesion, loose coupling: a small app only makes sense if others can plug into it. But a standard can be small, too.
+</p>
+<p>
+He is building one himself: the Markdown web. In November he released BonBon, a browser that shows Markdown pages instead of HTML. A page cannot bring its own styles or scripts. "The look and feel belongs to the reader", he writes, and what it says belongs to the writer.
+</p>
+<p>
+<a href="http://scripting.com/2026/11/18/140257.html">Dave Winer: Getting started with BonBon</a>
+</p>
+<p>
+<a href="http://scripting.com/2026/12/04.html#a144853">Dave Winer: The look and feel belongs to the reader</a>
+</p>
+<p>
+<a href="https://github.com/scripting/BonBon">BonBon on GitHub</a>
+</p>
+<p>
+I like that idea very much. In November I wrote on Mastodon that Gemini already realizes this vision. Dave did not agree: Gemini is a new format and a new protocol, while BonBon puts Markdown in the place of HTML and keeps HTTP. So these are two roads, and mira takes the other one:
+</p>
+<p>
+<a href="https://mastodon.social/@davew/117637741654822892">Our conversation on Mastodon</a>
+</p>
+<ul>
+<li>
+Gemtext instead of Markdown. Markdown allows all of HTML. Gemtext is a line-based format. How it looks is up to the reader, here too.
+</li>
+<li>
+Gemini instead of HTTP. BonBon can use the servers that are already there. But HTTP has become a large protocol, and Gemini is one you can understand in an afternoon. mira reads and serves pages with it.
+</li>
+</ul>
+<p>
+The price is real: most of the web is not on Gemini, and neither is RSS, the format he gave us. My solution is to put a small service beside mira that translates common podcasts, so that mira itself stays small enough for the Raspberry Pi. Not because I use a Raspberry Pi as my daily driver, but because I want to build small software that works on both old and new, fast machines.
+</p>
+<h2 id="trying-things-out">
+Trying things out
+</h2>
+<p>
+Dave also says that people don't know whether your software is full of viruses, and he is not sure there is a good sandbox for trying things out. This is where a small virtual machine helps. A note in mira can hold a program. If it comes from somebody else, it cannot read your notes until you have said yes.
+</p>
+<p>
+That does not solve the problem for mira itself, of course. You still have to trust me with the first download.
+</p>
+<h2 id="will-people-use-it">
+Will people use it?
+</h2>
+<p>
+I don't know. With Claude Code it is easy to add one more feature, and then one more. The hard part is to say no. After the first rush of building, I have slowed down a bit. Now, what is missing in mira becomes a ticket first, and most of it should be built beside mira, not inside.
+</p>
+<p>
+Niklaus Wirth put a sentence by Einstein at the top of his report on Oberon: "Make it as simple as possible, but not simpler." In 1995 he wrote "A Plea for Lean Software". Thirty years later Anselm Küsters asks for "Small is beautiful 2.0". I think they are right, and mira is my attempt to find out.
+</p>
+<p>
+Dave, thank you for the push. I am happy with your choice of Markdown. In my day job, I do promote it as the better tool for writing, not because of AI, but because it was a good idea before that and still is.
+</p>
+<p>
+<a href="https://fossil.bonn.cafe/mira">mira: source and documentation</a>
+</p>
+<p>
+<a href="https://fossil.bonn.cafe/mira/uv/download.html">Download mira</a>
+</p>
+<p>
+<a href="gemini://bbs.geminispace.org/s/Gemini/53038">mira introduced in Geminispace, with comments</a>
+</p>
+<p>
+<a href="https://wiki.xxiivv.com/site/varvara.html">Varvara, by Hundred Rabbits</a>
+</p>
+<p>
+<a href="https://people.inf.ethz.ch/wirth/Oberon/Oberon07.Report.pdf">The Programming Language Oberon, by Niklaus Wirth</a>
+</p>
+<p>
+<a href="https://berthub.eu/articles/LeanSoftware_text.pdf">A Plea for Lean Software, by Niklaus Wirth</a>
+</p>
+<p>
+<a href="https://perlentaucher.de/buch/anselm-kuesters/small-is-beautiful-2.html">Small is beautiful 2.0, by Anselm Küsters (in German)</a>
+</p>
+
+            
+                <p class="tags">Tagged: &nbsp;<a href="../../blog/tags/smol-tech.html">Smol Tech</a>,&nbsp; <a href="../../blog/tags/permacomputing.html">Permacomputing</a>,&nbsp; <a href="../../blog/tags/oberon.html">Oberon</a>,&nbsp; <a href="../../blog/tags/agentic-coding.html">Agentic Coding</a></p>
+            
+
+            
+
+            
+
+            
+
+            
+
+            
+                <section class="comments">
+                    <h2>Comments</h2>
+                    <oom-comments data-status-id="01MB26WAAZKVE86MWZXRTW100Q">No comments yet</oom-comments>
+                    <p class="comment-reply">
+                        <a href="https://social.schettler.net/@olav/statuses/01MB26WAAZKVE86MWZXRTW100Q">Reply on Mastodon</a>
+                    </p>
+                </section>
+                <script type="module" src="../../mastodon-comments/init.js"></script>
+            
+
+        </article>
+        
+    </body>
+</html>
