@@ -23,7 +23,7 @@ Everything else follows from that:
 - A small virtual machine runs the app, and a few well-defined devices stand between it and the hardware. The idea is from Varvara, the little computer by Hundred Rabbits. It makes mira portable: it runs on Mac, Windows, Linux, iPad, Android and the Raspberry Pi.
 - Varvara is programmed in an assembly language. I wanted a high-level one. Oberon has static types and needs only a simple compiler. I built one and verified it with the extensive test suite that exists for Oberon.
 
-But this is still all about technology. I want to bring mira to people and collect use cases where it might provide an alternative desktop to the standard apps-in-a-grid home screens we now use everywhere.
+But this is still all about technology. I want to bring mira to people and collect use cases where it might provide an alternative desktop to the standard apps-in-a-grid home screens we now use everywhere. 
 
 [mira use cases](https://fossil.bonn.cafe/mira/dir?ci=tip&name=doc/usecases)
 
