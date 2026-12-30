@@ -1,0 +1,78 @@
+---
+title: "mira, an endless desk for notes & how this relates to the Markdown web"
+author: Olav Schettler
+date: 2026-12-30
+tags: Smol Tech, Permacomputing, Oberon, Agentic Coding
+image: blog/bildschirmfoto_von_2026_12_30_01_45_yrt6mal7l5.39.png
+mastodon_id: 01MB26WAAZKVE86MWZXRTW100Q
+---
+Dave Winer has recorded a podcast about how to create a vibe-coded app that people will use. It ends with an invitation: write a blog post and send me the link. Here is mine.
+
+[How to create a vibe-coded app that people will use](https://shownotes.scripting.com/scripting/2026/12/27/howToCreateAVibecodedAppThatPeopleWillUse.html)
+
+He says an app has to be really easy to explain. I failed that test. My line was: "mira, a new kind of desktop, written in Oberon". That tells you what I am proud of, not what you get. So, once more:
+
+> mira is an endless desk for your notes. You put them where you want them, and they stay there.
+
+## The wish came first, then the technology
+
+Dave's advice is to "find a place where something is needed". My place is a small computer. I wanted a desk for my notes that is frugal enough to run there. A web app needs a large browser. I test mira on a Raspberry Pi Zero 2 W, a computer with 512 MB of memory. It is not my daily machine, but is there to keep mira small and fast.
+
+Everything else follows from that:
+
+- A small virtual machine runs the app, and a few well-defined devices stand between it and the hardware. The idea is from Varvara, the little computer by Hundred Rabbits. It makes mira portable: it runs on Mac, Windows, Linux, iPad, Android and the Raspberry Pi.
+- Varvara is programmed in an assembly language. I wanted a high-level one. Oberon has static types and needs only a simple compiler. I built one and verified it with the extensive test suite the exists for Oberon.
+
+But this is still all about technology. I want to bring mira to people and collect use cases where it might provide an alternative desktop to the standard apps-in-a-grid home screens we now use everywhere.
+
+[mira use cases](https://fossil.bonn.cafe/mira/dir?ci=tip&name=doc/usecases)
+
+## Interop, but smaller
+
+Dave misses standards that let small apps work together. I agree. High cohesion, loose coupling: a small app only makes sense if others can plug into it. But a standard can be small, too.
+
+He is building one himself: the Markdown web. In November he released BonBon, a browser that shows Markdown pages instead of HTML. A page cannot bring its own styles or scripts. "The look and feel belongs to the reader", he writes, and what it says belongs to the writer.
+
+[Dave Winer: Getting started with BonBon](http://scripting.com/2026/11/18/140257.html)
+
+[Dave Winer: The look and feel belongs to the reader](http://scripting.com/2026/12/04.html#a144853)
+
+[BonBon on GitHub](https://github.com/scripting/BonBon)
+
+I like that idea very much. In November I wrote on Mastodon that Gemini already realizes this vision. Dave did not agree: Gemini is a new format and a new protocol, while BonBon puts Markdown in the place of HTML and keeps HTTP. So these are two roads, and mira takes the other one:
+
+[Our conversation on Mastodon](https://mastodon.social/@davew/117637741654822892)
+
+- Gemtext instead of Markdown. Markdown allows all of HTML. Gemtext is a line-based format. How it looks is up to the reader, here too.
+- Gemini instead of HTTP. BonBon can use the servers that are already there. But HTTP has become a large protocol, and Gemini is one you can understand in an afternoon. mira reads and serves pages with it.
+
+The price is real: most of the web is not on Gemini, and neither is RSS, the format he gave us. My solution is to put a small service beside mira that translates common podcasts, so that mira itself stays small enough for the Raspberry Pi. Not because I use a Raspberry Pi as my daily driver, but because I want to build small software that works on both old and new, fast machines.
+
+## Trying things out
+
+Dave also says that people don't know whether your software is full of viruses, and he is not sure there is a good sandbox for trying things out. This is where a small virtual machine helps. A note in mira can hold a program. If it comes from somebody else, it cannot read your notes until you have said yes.
+
+That does not solve the problem for mira itself, of course. You still have to trust me with the first download.
+
+## Will people use it?
+
+I don't know. With Claude Code it is easy to add one more feature, and then one more. The hard part is to say no. After the first rush of building, I have slowed down a bit. Now, what is missing in mira becomes a ticket first, and most of it should be built beside mira, not inside.
+
+Niklaus Wirth put a sentence by Einstein at the top of his report on Oberon: "Make it as simple as possible, but not simpler." In 1995 he wrote "A Plea for Lean Software". Thirty years later Anselm Küsters asks for "Small is beautiful 2.0". I think they are right, and mira is my attempt to find out.
+
+Dave, thank you for the push. I am happy with your choice of Markdown. In my day job, I do promote it as the better tool for writing, not because of AI, but because it was a good idea before that and still is.  
+
+[mira: source and documentation](https://fossil.bonn.cafe/mira)
+
+[Download mira](https://fossil.bonn.cafe/mira/uv/download.html)
+
+[mira introduced in Geminispace, with comments](gemini://bbs.geminispace.org/s/Gemini/53038)
+
+[Varvara, by Hundred Rabbits](https://wiki.xxiivv.com/site/varvara.html)
+
+[The Programming Language Oberon, by Niklaus Wirth](https://people.inf.ethz.ch/wirth/Oberon/Oberon07.Report.pdf)
+
+[A Plea for Lean Software, by Niklaus Wirth](https://berthub.eu/articles/LeanSoftware_text.pdf)
+
+[Small is beautiful 2.0, by Anselm Küsters (in German)](https://perlentaucher.de/buch/anselm-kuesters/small-is-beautiful-2.html)
+
